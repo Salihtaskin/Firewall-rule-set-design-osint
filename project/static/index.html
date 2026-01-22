@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurumsal Ağ Güvenliği Projesi | His Promosyon</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="OSINT ve İzinli Aktif Keşif Tabanlı Firewall Kural Seti Tasarımı Raporu">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <header class="top-nav">
+            <div class="nav-brand">HİS PROMOSYON GÜVENLİK RAPORU</div>
+            <ul class="nav-links">
+                <li><a href="#amac">Amaç</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#kesif">Keşif</a></li>
+                <li><a href="#risk">Risk</a></li>
+                <li><a href="#mimari">Mimari</a></li>
+                <li><a href="#envanter">Envanter</a></li>
+                <li><a href="#firewall">Firewall</a></li>
+                <li><a href="#sonuc">Sonuç</a></li>
+            </ul>
+            <div class="action-buttons">
+                <button class="btn" onclick="downloadPDF()">
+                    ⬇️ PDF İndir
+                </button>
+                <button class="btn btn-primary" onclick="window.print()">
+                    🖨️ PDF / Yazdır
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Report Header Card -->
+            <div class="report-header-card">
+                <h1 class="main-title">Kurumsal Ağ Güvenliği Projesi</h1>
+                <h2 class="sub-title">OSINT ve İzinli Aktif Keşif Tabanlı Firewall Kural Seti Tasarımı</h2>
+
+                <div class="student-info">
+                    <div class="info-item">
+                        <label>Öğrenci</label>
+                        <span>Salih Taşkın</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Numara</label>
+                        <span>2420191019</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Ders</label>
+                        <span>Güvenlik Duvarı Çözümleri</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Tarih</label>
+                        <span>13.12.2025</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Hedef</label>
+                        <span>His Promosyon (hispromosyon.com)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. Amaç ve Kapsam -->
+            <section id="amac">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">1. Amaç ve Kapsam</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <p>Bu çalışmanın amacı, <strong>hispromosyon.com</strong> alan adına ait açık kaynak (OSINT)
+                        verileri ve <strong>kurumdan alınan izin doğrultusunda gerçekleştirilen aktif servis keşfi
+                            (Nmap)</strong> sonuçları kullanılarak;</p>
+                    <ul>
+                        <li>hedef organizasyonun dijital ayak izini analiz etmek,</li>
+                        <li>tespit edilen riskleri ortaya koymak,</li>
+                        <li>bu riskleri minimize edecek <strong>çok katmanlı firewall mimarisi</strong> ve
+                            <strong>erişim kontrol listesi (ACL)</strong> tasarlamaktır.
+                        </li>
+                    </ul>
+                    <p>Çalışma, <strong>Default Deny</strong>, <strong>Least Privilege</strong> ve <strong>Zero
+                            Trust</strong> prensipleri esas alınarak hazırlanmıştır.</p>
+                </div>
+            </section>
+
+            <!-- 2. Kurumsal Profil -->
+            <section id="profil">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">2. Kurumsal Profil ve Tehdit Yüzeyi</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <h3>2.1 Kurumsal Profil (WHOIS Bulguları)</h3>
+                    <ul>
+                        <li>Alan Adı: <strong>hispromosyon.com</strong></li>
+                        <li>Oluşturulma Tarihi: <strong>23.06.2014</strong></li>
+                        <li>Registrar: <strong>IHS Telekom (Türkiye)</strong></li>
+                        <li>Domain Durumu: <strong>Active (OK)</strong></li>
+                        <li>Name Server’lar:
+                            <ul>
+                                <li>ns1.salinus.com</li>
+                                <li>ns2.salinus.com</li>
+                            </ul>
+                        </li>
+                        <li>Whois Bilgileri: <strong>GDPR Masked</strong></li>
+                        <li>DNSSEC: <strong>Unsigned</strong></li>
+                    </ul>
+                    <p>Bu bilgiler, firmanın uzun süredir faaliyet gösteren, Türkiye merkezli ve aktif bir ticari
+                        kuruluş olduğunu göstermektedir. Whois bilgilerinin gizlenmiş olması, sosyal mühendislik riskini
+                        azaltan olumlu bir güvenlik göstergesidir.</p>
+                    <p>DNSSEC kullanılmaması ise potansiyel bir zayıflık olarak değerlendirilmiştir.</p>
+                </div>
+            </section>
+
+            <!-- 3. OSINT ve Aktif Keşif -->
+            <section id="kesif">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">3. OSINT ve Aktif Keşif Bulguları</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <h3>3.1 İzinli Nmap Servis Keşfi</h3>
+                    <p>Hedef organizasyondan alınan izin doğrultusunda, <strong>www.hispromosyon.com
+                            (185.48.181.102)</strong> adresine yönelik servis keşfi gerçekleştirilmiştir.</p>
+
+                    <p><strong>Tespit edilen açık servisler:</strong></p>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Port</th>
+                                    <th>Servis</th>
+                                    <th>Durum</th>
+                                    <th>Güvenlik Yorumu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>21</td>
+                                    <td>FTP</td>
+                                    <td>Açık (Anon Login)</td>
+                                    <td><span class="badge badge-critical">Kritik Risk</span></td>
+                                </tr>
+                                <tr>
+                                    <td>22</td>
+                                    <td>SSH</td>
+                                    <td>Açık</td>
+                                    <td>Yönetim servisi, internete açık olmamalı</td>
+                                </tr>
+                                <tr>
+                                    <td>25</td>
+                                    <td>SMTP</td>
+                                    <td>Açık</td>
+                                    <td>Mail gateway</td>
+                                </tr>
+                                <tr>
+                                    <td>53</td>
+                                    <td>DNS</td>
+                                    <td>Açık</td>
+                                    <td>Harici DNS servisi</td>
+                                </tr>
+                                <tr>
+                                    <td>80</td>
+                                    <td>HTTP</td>
+                                    <td>Açık</td>
+                                    <td>HTTPS’e yönlendirme mevcut</td>
+                                </tr>
+                                <tr>
+                                    <td>443</td>
+                                    <td>HTTPS</td>
+                                    <td>Açık</td>
+                                    <td>Web servisi</td>
+                                </tr>
+                                <tr>
+                                    <td>110 / 995</td>
+                                    <td>POP3 / POP3S</td>
+                                    <td>Açık</td>
+                                    <td>Brute-force riski</td>
+                                </tr>
+                                <tr>
+                                    <td>143 / 993</td>
+                                    <td>IMAP / IMAPS</td>
+                                    <td>Açık</td>
+                                    <td>Mail erişimi</td>
+                                </tr>
+                                <tr>
+                                    <td>3306</td>
+                                    <td>MySQL</td>
+                                    <td>Açık</td>
+                                    <td><span class="badge badge-critical">Çok Kritik Risk</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5060</td>
+                                    <td>SIP</td>
+                                    <td>Açık</td>
+                                    <td>VoIP / potansiyel saldırı yüzeyi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Risk Analizi -->
+            <section id="risk">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">4. Risk Analizi (Kritik Bulgular)</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <h3>4.1 Tespit Edilen Başlıca Riskler</h3>
+                    <ul>
+                        <li><strong>FTP (21) servisinde anonymous login açık</strong> olması, yetkisiz dosya erişimi ve
+                            veri sızıntısı riski oluşturmaktadır.</li>
+                        <li><strong>MySQL (3306) servisinin internete açık olması</strong>, veritabanı saldırıları ve
+                            veri ihlali açısından ciddi bir zafiyettir.</li>
+                        <li><strong>SSH (22) servisinin genel internete açık olması</strong>, brute-force ve yetkisiz
+                            erişim riskini artırmaktadır.</li>
+                        <li>Mail servislerinin doğrudan internete açık olması, parola denemeleri ve kimlik avı
+                            saldırılarını kolaylaştırabilir.</li>
+                    </ul>
+                    <p>Bu bulgular, mevcut yapılandırmanın <strong>segmentasyon ve erişim kontrolü açısından
+                            yetersiz</strong> olduğunu göstermektedir.</p>
+                </div>
+            </section>
+
+            <!-- 5. Varsayımsal Ağ Mimarisi -->
+            <section id="mimari">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">5. Varsayımsal Ağ Mimarisi ve Segmentasyon</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <p>Tespit edilen servisler ve kurumsal mimari pratikler göz önünde bulundurularak aşağıdaki yapı
+                        önerilmiştir.</p>
+
+                    <h3>5.1 Ağ Segmentleri</h3>
+                    <ul>
+                        <li><strong>WAN (Untrusted Zone):</strong> İnternet</li>
+                        <li><strong>DMZ:</strong> Web ve mail gibi dışa açık servisler</li>
+                        <li><strong>LAN (Trusted Zone):</strong> Kurumsal iç ağ ve kritik veriler</li>
+                    </ul>
+
+                    <h3>5.2 IP Segmentasyonu (Önerilen)</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Segment</th>
+                                    <th>IP Bloğu</th>
+                                    <th>Amaç</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>WAN</td>
+                                    <td>Public IP</td>
+                                    <td>İnternet</td>
+                                </tr>
+                                <tr>
+                                    <td>DMZ</td>
+                                    <td>10.0.10.0/24</td>
+                                    <td>Web ve mail sunucuları</td>
+                                </tr>
+                                <tr>
+                                    <td>LAN</td>
+                                    <td>192.168.50.0/24</td>
+                                    <td>İç sistemler ve veritabanı</td>
+                                </tr>
+                                <tr>
+                                    <td>MGMT/VPN</td>
+                                    <td>192.168.60.0/24</td>
+                                    <td>Yetkili yönetim erişimi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Kritik Varlık Envanteri -->
+            <section id="envanter">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">6. Kritik Varlık Envanteri</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Varlık</th>
+                                    <th>Zone</th>
+                                    <th>Servis</th>
+                                    <th>Güvenlik Seviyesi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Web Sunucusu</td>
+                                    <td>DMZ</td>
+                                    <td>80 / 443</td>
+                                    <td>Yüksek</td>
+                                </tr>
+                                <tr>
+                                    <td>Mail Gateway</td>
+                                    <td>DMZ</td>
+                                    <td>25 / 465 / 587</td>
+                                    <td>Orta-Yüksek</td>
+                                </tr>
+                                <tr>
+                                    <td>Mail Access</td>
+                                    <td>DMZ</td>
+                                    <td>993 / 995</td>
+                                    <td>Orta</td>
+                                </tr>
+                                <tr>
+                                    <td>Veritabanı Sunucusu</td>
+                                    <td>LAN</td>
+                                    <td>3306</td>
+                                    <td><span class="badge badge-critical">Kritik</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Yönetim Sunucusu</td>
+                                    <td>MGMT</td>
+                                    <td>22</td>
+                                    <td>Kritik</td>
+                                </tr>
+                                <tr>
+                                    <td>Kullanıcı İstemciler</td>
+                                    <td>LAN</td>
+                                    <td>80 / 443 / 53</td>
+                                    <td>Orta</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Firewall Kural Seti -->
+            <section id="firewall">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">7. Firewall Kural Seti (Önerilen – Default Deny)</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <p>Aşağıdaki kurallar, tespit edilen riskleri ortadan kaldırmak amacıyla yeniden tasarlanmıştır.</p>
+
+                    <div class="filter-controls">
+                        <span>Filtrele: </span>
+                        <button class="filter-btn active" onclick="filterFirewall('ALL')">Tümü</button>
+                        <button class="filter-btn" onclick="filterFirewall('ALLOW')">ALLOW</button>
+                        <button class="filter-btn" onclick="filterFirewall('DENY')">DENY</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="data-table" id="firewallTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Kaynak</th>
+                                    <th>Hedef</th>
+                                    <th>Port</th>
+                                    <th>Aksiyon</th>
+                                    <th>Açıklama</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-action="ALLOW">
+                                    <td>1</td>
+                                    <td>Internet</td>
+                                    <td>DMZ-Web</td>
+                                    <td>443</td>
+                                    <td><span class="badge badge-allow">ALLOW</span></td>
+                                    <td>HTTPS web erişimi</td>
+                                </tr>
+                                <tr data-action="ALLOW">
+                                    <td>2</td>
+                                    <td>Internet</td>
+                                    <td>DMZ-Web</td>
+                                    <td>80</td>
+                                    <td><span class="badge badge-allow">ALLOW</span></td>
+                                    <td>HTTP → HTTPS yönlendirme</td>
+                                </tr>
+                                <tr data-action="ALLOW">
+                                    <td>3</td>
+                                    <td>Internet</td>
+                                    <td>DMZ-Mail</td>
+                                    <td>25,465,587</td>
+                                    <td><span class="badge badge-allow">ALLOW</span></td>
+                                    <td>SMTP mail trafiği</td>
+                                </tr>
+                                <tr data-action="ALLOW">
+                                    <td>4</td>
+                                    <td>LAN/VPN</td>
+                                    <td>DMZ-Mail</td>
+                                    <td>993,995</td>
+                                    <td><span class="badge badge-allow">ALLOW</span></td>
+                                    <td>Güvenli mail erişimi</td>
+                                </tr>
+                                <tr data-action="ALLOW">
+                                    <td>5</td>
+                                    <td>LAN/VPN</td>
+                                    <td>DMZ & LAN</td>
+                                    <td>22</td>
+                                    <td><span class="badge badge-allow">ALLOW</span></td>
+                                    <td>Yetkili SSH yönetimi</td>
+                                </tr>
+                                <tr data-action="DENY">
+                                    <td>6</td>
+                                    <td>Internet</td>
+                                    <td>ANY</td>
+                                    <td>21</td>
+                                    <td><span class="badge badge-deny">DENY</span></td>
+                                    <td>FTP kapatıldı (anon risk)</td>
+                                </tr>
+                                <tr data-action="DENY">
+                                    <td>7</td>
+                                    <td>Internet</td>
+                                    <td>ANY</td>
+                                    <td>3306</td>
+                                    <td><span class="badge badge-deny">DENY</span></td>
+                                    <td>MySQL public erişim engeli</td>
+                                </tr>
+                                <tr data-action="ALLOW">
+                                    <td>8</td>
+                                    <td>DMZ-Web</td>
+                                    <td>LAN-DB</td>
+                                    <td>3306</td>
+                                    <td><span class="badge badge-allow">ALLOW</span></td>
+                                    <td>Uygulama → DB erişimi</td>
+                                </tr>
+                                <tr data-action="DENY">
+                                    <td>9</td>
+                                    <td>ANY</td>
+                                    <td>LAN</td>
+                                    <td>ANY</td>
+                                    <td><span class="badge badge-deny">DENY</span></td>
+                                    <td>İç ağ izolasyonu</td>
+                                </tr>
+                                <tr data-action="DENY">
+                                    <td>10</td>
+                                    <td>ANY</td>
+                                    <td>ANY</td>
+                                    <td>ANY</td>
+                                    <td><span class="badge badge-deny">DENY</span></td>
+                                    <td>Varsayılan güvenlik kuralı</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Değerlendirme & Sonuç -->
+            <section id="sonuc">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h3 class="section-title">8. Güvenlik Değerlendirmesi ve Sonuç</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <h3>8.1 Değerlendirme ve Kazanımlar</h3>
+                    <ul>
+                        <li>Veritabanı ve yönetim servisleri internetten tamamen izole edilmiştir.</li>
+                        <li>DMZ – LAN ayrımı ile <strong>lateral movement</strong> riski minimize edilmiştir.</li>
+                        <li>FTP ve gereksiz servisler kapatılarak saldırı yüzeyi daraltılmıştır.</li>
+                        <li>Firewall kuralları <strong>Least Privilege</strong> ilkesine uygun hale getirilmiştir.</li>
+                        <li>Tanımsız tüm trafik <strong>loglanarak</strong> izlenebilirlik sağlanmıştır.</li>
+                    </ul>
+
+                    <h3>9. Sonuç</h3>
+                    <p>Bu projede, hispromosyon.com alan adına ait OSINT ve izinli aktif keşif verileri kullanılarak,
+                        mevcut riskler tespit edilmiş ve bu risklere karşı çok katmanlı bir firewall mimarisi
+                        önerilmiştir.</p>
+                    <p>Hazırlanan yapı, gizlilik, bütünlük ve erişilebilirlik (CIA Triad) prensiplerini dengeleyerek,
+                        kurumsal altyapının güvenliğini artırmayı hedeflemektedir.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>2025 Güvenlik Duvarı Çözümleri Dersi Proje Ödevi - Salih Taşkın (2420191019)</p>
+        </footer>
+
+        <button id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+    </div>
+
+    <script src="html2pdf.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

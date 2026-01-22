@@ -1,0 +1,518 @@
+/* 
+  Theme Variables & Reset 
+*/
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #34495e;
+  --accent-color: #3498db;
+  --bg-color: #f8f9fa;
+  --text-color: #333;
+  --light-text: #666;
+  --white: #ffffff;
+  --border-color: #e0e0e0;
+  --success: #27ae60;
+  --danger: #c0392b;
+  --warning: #f39c12;
+  --critical-bg: #fadbd8;
+  --critical-text: #922b21;
+
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+/* 
+  Layout & Navigation 
+*/
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header.top-nav {
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  z-index: 1000;
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--primary-color);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  /* Scrollbar spacing */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  color: var(--secondary-color);
+}
+
+.btn:hover {
+  background: #f1f1f1;
+}
+
+.btn-primary {
+  background: var(--accent-color);
+  color: var(--white);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #2980b9;
+}
+
+/* 
+  Main Content 
+*/
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+.report-header-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+  border-left: 5px solid var(--accent-color);
+}
+
+.student-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.info-item label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--light-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-item span {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+h1.main-title {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+h2.sub-title {
+  color: var(--secondary-color);
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+/* 
+  Sections & Articles 
+*/
+section {
+  background: var(--white);
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  position: relative;
+  page-break-inside: avoid;
+  /* Print friendly */
+}
+
+.section-header {
+  padding: 1.5rem;
+  background: #fdfdfd;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.toggle-icon {
+  font-size: 1.2rem;
+  color: var(--light-text);
+  transition: transform 0.3s;
+}
+
+section.collapsed .toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.section-content {
+  padding: 1.5rem;
+  display: block;
+}
+
+section.collapsed .section-content {
+  display: none;
+}
+
+h3 {
+  color: var(--secondary-color);
+  margin: 1.5rem 0 1rem;
+  font-size: 1.2rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+/* 
+  Tables 
+*/
+.table-wrapper {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: var(--secondary-color);
+  position: sticky;
+  top: 0;
+}
+
+tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+tr:hover {
+  background-color: #f1f5f9;
+}
+
+.copy-btn {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  margin-left: 8px;
+  background: #eef2f7;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--secondary-color);
+}
+
+.copy-btn:active {
+  background: #dfe4ea;
+}
+
+/* 
+  Badges & Status 
+*/
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.badge-critical {
+  background-color: var(--critical-bg);
+  color: var(--critical-text);
+}
+
+.badge-allow {
+  background-color: #d5f5e3;
+  color: #196f3d;
+}
+
+.badge-deny {
+  background-color: #fadbd8;
+  color: #943126;
+}
+
+/* 
+  Firewall Filter 
+*/
+.filter-controls {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.filter-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  background: var(--white);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filter-btn.active {
+  background: var(--secondary-color);
+  color: var(--white);
+  border-color: var(--secondary-color);
+}
+
+.hidden-row {
+  display: none;
+}
+
+/* 
+  Scroll to top 
+*/
+#scrollTopBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+#scrollTopBtn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 
+  Footer 
+*/
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--light-text);
+  font-size: 0.9rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+/* 
+  PDF GENERATION MODE for JS
+*/
+body.pdf-mode {
+  background: white;
+}
+
+body.pdf-mode .top-nav,
+body.pdf-mode #scrollTopBtn,
+body.pdf-mode .copy-btn,
+body.pdf-mode .filter-controls,
+body.pdf-mode .toggle-icon,
+body.pdf-mode .action-buttons,
+body.pdf-mode footer {
+  display: none !important;
+}
+
+body.pdf-mode main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 20px;
+}
+
+body.pdf-mode section {
+  box-shadow: none;
+  border: 1px solid #eee;
+  margin-bottom: 20px;
+  page-break-inside: avoid;
+}
+
+body.pdf-mode .section-header {
+  background: #fdfdfd;
+  color: black;
+  border-bottom: 2px solid #333;
+}
+
+body.pdf-mode h1,
+body.pdf-mode h2,
+body.pdf-mode h3 {
+  color: black;
+}
+
+/* 
+  Print CSS (Native Browser Print)
+*/
+@media print {
+
+  .top-nav,
+  #scrollTopBtn,
+  .copy-btn,
+  .filter-controls,
+  .toggle-icon,
+  .action-buttons,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+
+  main {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  section {
+    box-shadow: none;
+    break-inside: avoid;
+    border: none;
+    margin-bottom: 2rem;
+  }
+
+  .section-content {
+    display: block !important;
+    padding: 0;
+  }
+
+  /* Force open all sections */
+  section.collapsed .section-content {
+    display: block !important;
+  }
+
+  .section-header {
+    border-bottom: 2px solid #333;
+    padding-left: 0;
+    padding-top: 0;
+  }
+
+  .report-header-card {
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+
+  a {
+    text-decoration: none;
+    color: #000;
+  }
+
+  table {
+    border: 1px solid #000;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  th,
+  td {
+    border: 1px solid #ddd;
+  }
+
+  .badge {
+    border: 1px solid #888;
+    background: none !important;
+    color: #000 !important;
+  }
+}
